@@ -18,8 +18,8 @@ RUN --mount=type=secret,id=ACTION_GH_TOKEN export ACTION_GH_TOKEN=$(cat /run/sec
                         jq --arg workflow_id $SNAPSHOT_WORKFLOW_ID -c '.artifacts[] | select(.workflow_run.id|tostring == $workflow_id) | .archive_download_url' | \
                         tr -d '\"') && \
             echo "Downloading ${snapshotURL}..." && \
-            curl -L -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${ACTION_GH_TOKEN}" -H "X-GitHub-Api-Version: 2022-11-28" --output ${PKGTMPDIR}/iped.zip ${snapshotURL} && \
-            unzip -p ${PKGTMPDIR}/iped.zip | tar -xvz --strip-components=1; \
+            curl -L -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${ACTION_GH_TOKEN}" -H "X-GitHub-Api-Version: 2022-11-28" --output ${PKGTMPDIR}/iped.tgz ${snapshotURL} && \
+            tar -xvz --strip-components=1 -f ${PKGTMPDIR}/iped.tgz ; \
         else \
             echo "#####################################" && \
             echo "Installing IPED from RELEASE " && \
