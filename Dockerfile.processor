@@ -29,6 +29,7 @@ RUN --mount=type=secret,id=ACTION_GH_TOKEN export ACTION_GH_TOKEN=$(cat /run/sec
         fi \
     && echo "Creating IPED simbolic link..." \
     && ls | grep "iped-" | xargs -i sh -c 'ln -s "{}" iped' \
+    && pwd && ls -l \
     && echo "#####################################" \
     && echo "Configuring Local config with our default values" \
     && echo "#####################################" \
