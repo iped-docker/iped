@@ -287,7 +287,8 @@ RUN mkdir -p ${PKGTMPDIR} && cd ${PKGTMPDIR} \
     && python -m pip install numpy==1.26.4 --break-system-packages\
     && python -m pip install dlib==19.24.2 --break-system-packages\
     && python -m pip install face_recognition \
-                             opencv-python==4.11.0.86 \
+                             opencv-python==4.11.0.8 \
+                             wa-crypt-tools==0.1.06 \
                              bs4 --break-system-packages \
     && echo "#####################################" \
     && echo "Cleaning UP the container " \
